@@ -40,7 +40,9 @@ TRAIN_SEAL = ['elastomer', 'metal']
 
 HIDDEN_ALL = ['second_outgas', 'solar_lag', 'vent_humidity', 'seal_aging',
               'gauge_glitch', 'wind_rain']
-HIDDEN_TRAIN = ['second_outgas', 'seal_aging']              # tune split uses the same subset
+HIDDEN_TRAIN = ['second_outgas', 'seal_aging']              # train split
+# tune split: also solar lag and wind/rain, which the Modelica tube always contains (Phase 3 decision)
+HIDDEN_TUNE = ['second_outgas', 'seal_aging', 'solar_lag', 'wind_rain']
 
 
 def hidden_dict(on):
@@ -87,7 +89,7 @@ def make_scenario(seed, split='test', hidden=None, days=60, event=None, leak=Non
     s = draw_settings(rng, split)
     p = draw_true_params(rng, s)
     if hidden is None:
-        hidden = hidden_dict(HIDDEN_TRAIN if split != 'test' else HIDDEN_ALL)
+        hidden = hidden_dict(HIDDEN_ALL if split == 'test' else HIDDEN_TUNE if split == 'tune' else HIDDEN_TRAIN)
     scn = dict(seed=int(seed), split=split, days=int(days), settings=s, params=p,
                hidden=hidden, event=None, leak=None, variant=variant)
     if event is not None:
