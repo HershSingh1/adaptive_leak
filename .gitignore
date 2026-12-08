@@ -12,3 +12,7 @@ fit.log
 # modelica
 modelica/runs/
 modelica_results_*.csv
+
+# never commit pickles or run folders anywhere
+*.pkl
+runs/
